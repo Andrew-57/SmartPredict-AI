@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  /* SmartPredict AI Design System Colors */
+  --color-royal-blue: #2563eb;
+  --color-on-royal-blue: #ffffff;
+  --color-primary-soft: #eef0ff;
+  --color-on-primary-soft: #002a78;
+
+  --color-purple-accent: #7c3aed;
+  --color-on-purple-accent: #ffffff;
+  --color-secondary-soft: #f7edff;
+  --color-on-secondary-soft: #3f008e;
+
+  --color-canvas-bg: #f8fafc;
+  --color-on-canvas-bg: #1e293b;
+  --color-surface-card: #ffffff;
+  --color-on-surface-card: #1e293b;
+  --color-surface-subtle: #f1f5f9;
+  --color-on-surface-subtle: #1e293b;
+
+  --color-ink-primary: #1e293b;
+  --color-ink-secondary: #64748b;
+  --color-border-subtle: #e2e8f0;
+  --color-border-muted: #cbd5e1;
+
+  --color-success: #006c49;
+  --color-on-success: #ffffff;
+  --color-success-soft: #beffdb;
+  --color-on-success-soft: #002113;
+
+  --color-warning: #855300;
+  --color-on-warning: #ffffff;
+  --color-warning-soft: #ffeede;
+  --color-on-warning-soft: #2a1700;
+
+  --color-danger: #b91a24;
+  --color-on-danger: #ffffff;
+  --color-danger-soft: #ffedeb;
+  --color-on-danger-soft: #410004;
+
+  --color-info: #0053db;
+  --color-on-info: #ffffff;
+  --color-info-soft: #dbe1ff;
+  --color-on-info-soft: #00174b;
+
+  /* Typography */
+  --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-headline: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-title: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-label: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Spacing rhythm */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    background-color: #f8fafc;
+    color: #1e293b;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #1e293b;
+    min-height: 100vh;
+  }
+
+  input[type="range"] {
+    accent-color: #2563eb;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.surface-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px 0 rgb(30 41 59 / 0.04), 0 1px 3px 0 rgb(30 41 59 / 0.03);
+}

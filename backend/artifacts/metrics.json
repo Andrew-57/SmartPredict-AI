@@ -1,0 +1,462 @@
+{
+  "selected_model_key": "logistic_regression",
+  "selected_model_name": "Logistic Regression",
+  "selection_metric": "cv_f1_macro_mean",
+  "selection_reason": "Logistic Regression achieved higher 5-fold cross-validated macro F1 on the training split (0.8479 vs 0.7694 for Decision Tree Classifier).",
+  "cv_folds": 5,
+  "stratified_split": true,
+  "train_samples": 1920,
+  "test_samples": 480,
+  "test_size": 0.2,
+  "random_seed": 42,
+  "models": {
+    "decision_tree": {
+      "key": "decision_tree",
+      "name": "Decision Tree Classifier",
+      "best_params": {
+        "classifier__criterion": "entropy",
+        "classifier__max_depth": 10,
+        "classifier__min_samples_leaf": 8
+      },
+      "cv_f1_macro_mean": 0.7694,
+      "cv_f1_macro_std": 0.025,
+      "test_accuracy": 0.7729,
+      "test_precision_macro": 0.774,
+      "test_recall_macro": 0.7692,
+      "test_f1_macro": 0.7704,
+      "test_precision_weighted": 0.7755,
+      "test_recall_weighted": 0.7729,
+      "test_f1_weighted": 0.7731,
+      "confusion_matrix": {
+        "labels": [
+          "Needs Improvement",
+          "Average",
+          "Good",
+          "Excellent"
+        ],
+        "matrix": [
+          [
+            64,
+            17,
+            0,
+            0
+          ],
+          [
+            12,
+            93,
+            13,
+            0
+          ],
+          [
+            0,
+            24,
+            80,
+            20
+          ],
+          [
+            0,
+            0,
+            23,
+            134
+          ]
+        ]
+      },
+      "classification_report": {
+        "Needs Improvement": {
+          "precision": 0.8421,
+          "recall": 0.7901,
+          "f1_score": 0.8153,
+          "support": 81
+        },
+        "Average": {
+          "precision": 0.694,
+          "recall": 0.7881,
+          "f1_score": 0.7381,
+          "support": 118
+        },
+        "Good": {
+          "precision": 0.6897,
+          "recall": 0.6452,
+          "f1_score": 0.6667,
+          "support": 124
+        },
+        "Excellent": {
+          "precision": 0.8701,
+          "recall": 0.8535,
+          "f1_score": 0.8617,
+          "support": 157
+        }
+      },
+      "feature_importance": {
+        "supported": true,
+        "method": "gini_or_entropy_impurity_decrease",
+        "method_label": "Decision Tree Impurity Importance",
+        "disclaimer": "Feature importance describes how strongly the trained model relied on each feature to separate classes in the training dataset. It reflects association within the model, not causation.",
+        "features": [
+          {
+            "feature": "previous_score",
+            "label": "Previous Score",
+            "importance": 0.4667
+          },
+          {
+            "feature": "study_hours",
+            "label": "Study Hours",
+            "importance": 0.2239
+          },
+          {
+            "feature": "assignment_completion",
+            "label": "Assignment Completion",
+            "importance": 0.1482
+          },
+          {
+            "feature": "attendance_pct",
+            "label": "Attendance",
+            "importance": 0.1108
+          },
+          {
+            "feature": "participation",
+            "label": "Class Participation",
+            "importance": 0.0322
+          },
+          {
+            "feature": "sleep_hours",
+            "label": "Sleep Hours",
+            "importance": 0.01
+          },
+          {
+            "feature": "previous_performance",
+            "label": "Previous Performance",
+            "importance": 0.0083
+          }
+        ]
+      },
+      "uses_standard_scaler": false,
+      "supports_predict_proba": true
+    },
+    "logistic_regression": {
+      "key": "logistic_regression",
+      "name": "Logistic Regression",
+      "best_params": {
+        "classifier__alpha": 0.5
+      },
+      "cv_f1_macro_mean": 0.8479,
+      "cv_f1_macro_std": 0.0222,
+      "test_accuracy": 0.8667,
+      "test_precision_macro": 0.8656,
+      "test_recall_macro": 0.8666,
+      "test_f1_macro": 0.866,
+      "test_precision_weighted": 0.8663,
+      "test_recall_weighted": 0.8667,
+      "test_f1_weighted": 0.8664,
+      "confusion_matrix": {
+        "labels": [
+          "Needs Improvement",
+          "Average",
+          "Good",
+          "Excellent"
+        ],
+        "matrix": [
+          [
+            73,
+            8,
+            0,
+            0
+          ],
+          [
+            9,
+            101,
+            8,
+            0
+          ],
+          [
+            0,
+            10,
+            99,
+            15
+          ],
+          [
+            0,
+            0,
+            14,
+            143
+          ]
+        ]
+      },
+      "classification_report": {
+        "Needs Improvement": {
+          "precision": 0.8902,
+          "recall": 0.9012,
+          "f1_score": 0.8957,
+          "support": 81
+        },
+        "Average": {
+          "precision": 0.8487,
+          "recall": 0.8559,
+          "f1_score": 0.8523,
+          "support": 118
+        },
+        "Good": {
+          "precision": 0.8182,
+          "recall": 0.7984,
+          "f1_score": 0.8082,
+          "support": 124
+        },
+        "Excellent": {
+          "precision": 0.9051,
+          "recall": 0.9108,
+          "f1_score": 0.9079,
+          "support": 157
+        }
+      },
+      "feature_importance": {
+        "supported": true,
+        "method": "mean_abs_standardized_coefficient",
+        "method_label": "Mean Absolute Standardized Coefficient (normalized)",
+        "disclaimer": "Feature importance describes how strongly the trained model relied on each feature to separate classes in the training dataset. It reflects association within the model, not causation.",
+        "features": [
+          {
+            "feature": "previous_score",
+            "label": "Previous Score",
+            "importance": 0.2541
+          },
+          {
+            "feature": "study_hours",
+            "label": "Study Hours",
+            "importance": 0.2471
+          },
+          {
+            "feature": "attendance_pct",
+            "label": "Attendance",
+            "importance": 0.1563
+          },
+          {
+            "feature": "assignment_completion",
+            "label": "Assignment Completion",
+            "importance": 0.1478
+          },
+          {
+            "feature": "participation",
+            "label": "Class Participation",
+            "importance": 0.0946
+          },
+          {
+            "feature": "previous_performance",
+            "label": "Previous Performance",
+            "importance": 0.0726
+          },
+          {
+            "feature": "sleep_hours",
+            "label": "Sleep Hours",
+            "importance": 0.0274
+          }
+        ]
+      },
+      "uses_standard_scaler": true,
+      "supports_predict_proba": true
+    }
+  },
+  "selected_metrics": {
+    "key": "logistic_regression",
+    "name": "Logistic Regression",
+    "best_params": {
+      "classifier__alpha": 0.5
+    },
+    "cv_f1_macro_mean": 0.8479,
+    "cv_f1_macro_std": 0.0222,
+    "test_accuracy": 0.8667,
+    "test_precision_macro": 0.8656,
+    "test_recall_macro": 0.8666,
+    "test_f1_macro": 0.866,
+    "test_precision_weighted": 0.8663,
+    "test_recall_weighted": 0.8667,
+    "test_f1_weighted": 0.8664,
+    "confusion_matrix": {
+      "labels": [
+        "Needs Improvement",
+        "Average",
+        "Good",
+        "Excellent"
+      ],
+      "matrix": [
+        [
+          73,
+          8,
+          0,
+          0
+        ],
+        [
+          9,
+          101,
+          8,
+          0
+        ],
+        [
+          0,
+          10,
+          99,
+          15
+        ],
+        [
+          0,
+          0,
+          14,
+          143
+        ]
+      ]
+    },
+    "classification_report": {
+      "Needs Improvement": {
+        "precision": 0.8902,
+        "recall": 0.9012,
+        "f1_score": 0.8957,
+        "support": 81
+      },
+      "Average": {
+        "precision": 0.8487,
+        "recall": 0.8559,
+        "f1_score": 0.8523,
+        "support": 118
+      },
+      "Good": {
+        "precision": 0.8182,
+        "recall": 0.7984,
+        "f1_score": 0.8082,
+        "support": 124
+      },
+      "Excellent": {
+        "precision": 0.9051,
+        "recall": 0.9108,
+        "f1_score": 0.9079,
+        "support": 157
+      }
+    },
+    "feature_importance": {
+      "supported": true,
+      "method": "mean_abs_standardized_coefficient",
+      "method_label": "Mean Absolute Standardized Coefficient (normalized)",
+      "disclaimer": "Feature importance describes how strongly the trained model relied on each feature to separate classes in the training dataset. It reflects association within the model, not causation.",
+      "features": [
+        {
+          "feature": "previous_score",
+          "label": "Previous Score",
+          "importance": 0.2541
+        },
+        {
+          "feature": "study_hours",
+          "label": "Study Hours",
+          "importance": 0.2471
+        },
+        {
+          "feature": "attendance_pct",
+          "label": "Attendance",
+          "importance": 0.1563
+        },
+        {
+          "feature": "assignment_completion",
+          "label": "Assignment Completion",
+          "importance": 0.1478
+        },
+        {
+          "feature": "participation",
+          "label": "Class Participation",
+          "importance": 0.0946
+        },
+        {
+          "feature": "previous_performance",
+          "label": "Previous Performance",
+          "importance": 0.0726
+        },
+        {
+          "feature": "sleep_hours",
+          "label": "Sleep Hours",
+          "importance": 0.0274
+        }
+      ]
+    },
+    "uses_standard_scaler": true,
+    "supports_predict_proba": true
+  },
+  "dataset_quality": {
+    "raw_rows": 2400,
+    "missing_values_found": 0,
+    "rows_dropped_missing": 0,
+    "rows_dropped_invalid_type": 0,
+    "rows_dropped_invalid_range": 0,
+    "rows_dropped_invalid_target": 0,
+    "duplicates_removed": 0,
+    "clean_rows": 2400,
+    "feature_distributions": {
+      "study_hours": {
+        "min": 0.0,
+        "max": 12.0,
+        "mean": 5.24,
+        "std": 2.53,
+        "median": 5.2,
+        "q25": 3.4,
+        "q75": 7.1
+      },
+      "attendance_pct": {
+        "min": 10.4,
+        "max": 100.0,
+        "mean": 67.53,
+        "std": 18.72,
+        "median": 67.75,
+        "q25": 53.9,
+        "q75": 82.1
+      },
+      "previous_score": {
+        "min": 0.0,
+        "max": 100.0,
+        "mean": 62.37,
+        "std": 21.75,
+        "median": 62.85,
+        "q25": 46.7,
+        "q75": 79.4
+      },
+      "assignment_completion": {
+        "min": 2.2,
+        "max": 100.0,
+        "mean": 65.12,
+        "std": 21.2,
+        "median": 65.35,
+        "q25": 49.6,
+        "q75": 82.1
+      },
+      "sleep_hours": {
+        "min": 2.5,
+        "max": 11.5,
+        "mean": 7.11,
+        "std": 1.43,
+        "median": 7.1,
+        "q25": 6.1,
+        "q75": 8.1
+      },
+      "participation": {
+        "min": 1.0,
+        "max": 10.0,
+        "mean": 5.83,
+        "std": 2.36,
+        "median": 6.0,
+        "q25": 4.0,
+        "q75": 7.5
+      },
+      "previous_performance": {
+        "min": 1.0,
+        "max": 10.0,
+        "mean": 6.34,
+        "std": 2.21,
+        "median": 6.0,
+        "q25": 5.0,
+        "q75": 8.0
+      }
+    },
+    "class_distribution": {
+      "Needs Improvement": 407,
+      "Average": 591,
+      "Good": 619,
+      "Excellent": 783
+    }
+  },
+  "synthetic_dataset": true,
+  "disclaimer": "Trained on a transparently documented synthetic educational dataset generated for portfolio and demonstration purposes. Evaluation metrics reflect performance on simulated data and do not establish real-world predictive validity. Predictions are estimates only and are not official academic evaluations."
+}

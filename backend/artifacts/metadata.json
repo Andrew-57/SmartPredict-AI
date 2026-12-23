@@ -1,0 +1,57 @@
+{
+  "model_name": "Logistic Regression",
+  "model_key": "logistic_regression",
+  "model_version": "1.0.0",
+  "trained_at": "2026-12-23T15:13:45.763713+00:00",
+  "random_seed": 42,
+  "test_size": 0.2,
+  "cv_folds": 5,
+  "train_samples": 1920,
+  "test_samples": 480,
+  "total_clean_samples": 2400,
+  "feature_order": [
+    "study_hours",
+    "attendance_pct",
+    "previous_score",
+    "assignment_completion",
+    "sleep_hours",
+    "participation",
+    "previous_performance"
+  ],
+  "classes": [
+    "Needs Improvement",
+    "Average",
+    "Good",
+    "Excellent"
+  ],
+  "uses_standard_scaler": true,
+  "supports_predict_proba": true,
+  "dataset_provenance": {
+    "source": "Synthetic educational dataset (generated programmatically)",
+    "is_synthetic": true,
+    "generator_seed": 42,
+    "composite_index_weights": {
+      "previous_score": 0.25,
+      "study_hours": 0.2,
+      "attendance_pct": 0.18,
+      "assignment_completion": 0.17,
+      "previous_performance": 0.08,
+      "participation": 0.07,
+      "sleep_hours": 0.05
+    },
+    "category_thresholds": {
+      "excellent_min": 76.0,
+      "good_min": 60.0,
+      "average_min": 44.0
+    },
+    "noise_std": 4.2
+  },
+  "environment": {
+    "python": "3.14.0",
+    "scikit_learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "disclaimer": "Trained on a transparently documented synthetic educational dataset generated for portfolio and demonstration purposes. Evaluation metrics reflect performance on simulated data and do not establish real-world predictive validity. Predictions are estimates only and are not official academic evaluations."
+}

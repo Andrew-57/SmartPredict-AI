@@ -1,0 +1,21 @@
+{
+  "target_column": "performance_category",
+  "classes": [
+    "Needs Improvement",
+    "Average",
+    "Good",
+    "Excellent"
+  ],
+  "label_to_id": {
+    "Needs Improvement": 0,
+    "Average": 1,
+    "Good": 2,
+    "Excellent": 3
+  },
+  "id_to_label": {
+    "0": "Needs Improvement",
+    "1": "Average",
+    "2": "Good",
+    "3": "Excellent"
+  }
+}
