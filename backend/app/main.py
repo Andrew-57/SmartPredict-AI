@@ -56,6 +56,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
     app.state.analytics = AnalyticsService(data_path=settings.resolved_data_path)
     app.state.history_store = HistoryStore(
         db_path=settings.resolved_history_db_path,
+        database_url=settings.database_url,
         enabled=settings.enable_history,
         retention_days=settings.history_retention_days,
         max_records=settings.history_max_records,
@@ -183,7 +184,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
             },
         )
 
-    app.include_router(router)
+    app.include_router(router, prefix=settings.api_prefix)
     return app
 
 

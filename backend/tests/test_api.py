@@ -295,3 +295,44 @@ def test_cors_restricts_unknown_origin(client: TestClient) -> None:
         },
     )
     assert blocked.headers.get("access-control-allow-origin") is None
+
+
+def test_api_prefix_routing_without_duplication(
+    tmp_path: Path, valid_student_payload: dict
+) -> None:
+    prefixed_settings = Settings(
+        environment="production",
+        api_prefix="/api",
+        cors_origins=["https://smartpredict-ai.vercel.app"],
+        data_path=str(Path(__file__).resolve().parents[1] / "data" / "student_data.csv"),
+        model_dir=str(Path(__file__).resolve().parents[1] / "artifacts"),
+        enable_history=True,
+        history_db_path=str(tmp_path / "prefixed.db"),
+    )
+    app = create_app(custom_settings=prefixed_settings)
+    with TestClient(app) as prefixed_client:
+        health = prefixed_client.get("/api/health")
+        assert health.status_code == 200
+        assert health.json()["status"] == "ok"
+
+        pred = prefixed_client.post("/api/predict", json=valid_student_payload)
+        assert pred.status_code == 200
+        assert pred.json()["prediction"] in CLASS_LABELS
+
+        # Ensure no accidental /api/api double-prefix routes exist
+        assert prefixed_client.get("/api/api/health").status_code == 404
+
+
+def test_postgres_url_detection_and_normalization(tmp_path: Path) -> None:
+    from app.services.history_store import HistoryStore
+
+    store_pg = HistoryStore(
+        db_path=tmp_path / "unused.db",
+        database_url="postgres://user:pass@host.example/db",
+    )
+    assert store_pg.use_postgres is True
+    assert store_pg.database_url == "postgresql://user:pass@host.example/db"
+
+    store_sqlite = HistoryStore(db_path=tmp_path / "local.db", database_url=None)
+    assert store_sqlite.use_postgres is False
+    assert store_sqlite.database_url is None

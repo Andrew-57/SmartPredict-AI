@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     app_name: str = "SmartPredict AI API"
     app_version: str = "1.0.0"
     environment: str = "development"
+    api_prefix: str = ""
     host: str = "0.0.0.0"
     port: int = Field(default=8000, ge=1, le=65535)
 
@@ -43,9 +44,20 @@ class Settings(BaseSettings):
     model_dir: str = "artifacts"
 
     enable_history: bool = True
+    database_url: str | None = None
     history_db_path: str = "data/predictions_history.db"
     history_retention_days: int = Field(default=90, ge=1, le=3650)
     history_max_records: int = Field(default=500, ge=10, le=10_000)
+
+    @field_validator("api_prefix", mode="before")
+    @classmethod
+    def normalize_api_prefix(cls, value: str | None) -> str:
+        if not value:
+            return ""
+        cleaned = str(value).strip().rstrip("/")
+        if not cleaned:
+            return ""
+        return cleaned if cleaned.startswith("/") else f"/{cleaned}"
 
     @field_validator("cors_origins", mode="before")
     @classmethod

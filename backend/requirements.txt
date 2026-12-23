@@ -22,6 +22,7 @@ pluggy==1.7.0
 pydantic==2.14.4
 pydantic-core==2.50.5
 pydantic-settings==2.16.4
+psycopg[binary]>=3.2,<4.0
 pygments==2.21.1
 pytest==9.2.0
 python-dateutil==4.0.0
