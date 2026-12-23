@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   BarChart3,
@@ -36,6 +36,21 @@ export default function AppLayout() {
   const location = useLocation();
   const { health, refreshHealth, latestResult } = usePredictionSession();
 
+  // Close drawer on Escape and lock background scroll while open
+  useEffect(() => {
+    if (!drawerOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [drawerOpen]);
+
   const meta = PAGE_META[location.pathname] || {
     title: 'SmartPredict AI',
     tag: 'Workspace',
@@ -69,9 +84,9 @@ export default function AppLayout() {
         sub: 'Artifacts unavailable',
       };
 
-  const renderSidebar = (onNavigate) => (
+  const renderSidebar = (onNavigate, isMobile = false) => (
     <div className="flex h-full flex-col bg-surface-card border-r border-border-subtle">
-      <div className="px-6 py-6 border-b border-border-subtle">
+      <div className="px-5 py-5 border-b border-border-subtle flex items-center justify-between gap-2">
         <Link
           to="/"
           onClick={onNavigate}
@@ -89,6 +104,16 @@ export default function AppLayout() {
             </span>
           </div>
         </Link>
+        {isMobile && (
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(false)}
+            aria-label="Close navigation"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded text-ink-secondary hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-blue"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       <nav aria-label="Main navigation" className="flex-1 px-4 py-6 flex flex-col gap-1">
@@ -169,15 +194,7 @@ export default function AppLayout() {
             aria-hidden="true"
           />
           <aside className="relative z-10 flex w-64 max-w-[85vw] flex-col shadow-sm">
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(false)}
-              aria-label="Close navigation"
-              className="absolute right-3 top-5 inline-flex h-9 w-9 items-center justify-center rounded text-ink-secondary hover:bg-surface-subtle"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-            {renderSidebar(() => setDrawerOpen(false))}
+            {renderSidebar(() => setDrawerOpen(false), true)}
           </aside>
         </div>
       )}

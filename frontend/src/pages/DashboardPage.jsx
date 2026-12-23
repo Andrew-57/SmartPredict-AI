@@ -366,73 +366,113 @@ export default function DashboardPage() {
             />
           </div>
         ) : (
-          <div className="w-full overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left border-collapse">
-              <thead className="bg-canvas-bg border-b border-border-subtle">
-                <tr>
-                  <th scope="col" className="px-6 py-3 text-xs font-medium text-ink-secondary">
-                    Date
-                  </th>
-                  <th scope="col" className="px-6 py-3 text-xs font-medium text-ink-secondary">
-                    Result
-                  </th>
-                  <th scope="col" className="px-6 py-3 text-xs font-medium text-ink-secondary">
-                    Confidence
-                  </th>
-                  <th scope="col" className="px-6 py-3 text-xs font-medium text-ink-secondary">
-                    Study Hrs
-                  </th>
-                  <th scope="col" className="px-6 py-3 text-xs font-medium text-ink-secondary">
-                    Attendance
-                  </th>
-                  <th scope="col" className="px-6 py-3 text-right text-xs font-medium text-ink-secondary">
-                    Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border-subtle">
-                {filteredRecords.map((rec) => (
-                  <tr key={rec.id} className="hover:bg-canvas-bg transition-colors duration-150">
-                    <td className="px-6 py-3.5 text-xs text-ink-secondary">
-                      {formatTimestamp(rec.created_at)}
-                    </td>
-                    <td className="px-6 py-3.5">
-                      <CategoryBadge category={rec.prediction} size="sm" />
-                    </td>
-                    <td className="px-6 py-3.5 font-mono text-xs font-medium text-purple-accent tabular-nums">
+          <>
+            {/* Mobile-friendly cards (< sm) */}
+            <div className="sm:hidden divide-y divide-border-subtle">
+              {filteredRecords.map((rec) => (
+                <div key={rec.id} className="p-4 flex flex-col gap-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <CategoryBadge category={rec.prediction} size="sm" />
+                    <span className="font-mono text-xs font-medium text-purple-accent tabular-nums">
                       {rec.confidence_pct.toFixed(1)}%
-                    </td>
-                    <td className="px-6 py-3.5 text-sm text-ink-primary tabular-nums">
-                      {rec.inputs.study_hours} hrs
-                    </td>
-                    <td className="px-6 py-3.5 text-sm text-ink-primary tabular-nums">
-                      {rec.inputs.attendance_pct}%
-                    </td>
-                    <td className="px-6 py-3.5 text-right">
-                      <div className="inline-flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => handleInspectSession(rec)}
-                          className="text-xs font-medium text-royal-blue hover:underline"
-                        >
-                          View
-                        </button>
-                        <button
-                          type="button"
-                          disabled={mutating}
-                          onClick={() => handleDeleteRow(rec.id)}
-                          aria-label={`Delete prediction from ${formatTimestamp(rec.created_at)}`}
-                          className="rounded p-1 text-ink-secondary hover:bg-danger-soft hover:text-danger disabled:opacity-50"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        </button>
-                      </div>
-                    </td>
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-secondary">
+                    <span>{formatTimestamp(rec.created_at)}</span>
+                    <span className="tabular-nums text-ink-primary">{rec.inputs.study_hours} hrs study</span>
+                    <span className="tabular-nums text-ink-primary">{rec.inputs.attendance_pct}% att.</span>
+                  </div>
+                  <div className="flex items-center justify-end gap-3 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => handleInspectSession(rec)}
+                      className="text-xs font-medium text-royal-blue hover:underline"
+                    >
+                      View
+                    </button>
+                    <button
+                      type="button"
+                      disabled={mutating}
+                      onClick={() => handleDeleteRow(rec.id)}
+                      aria-label={`Delete prediction from ${formatTimestamp(rec.created_at)}`}
+                      className="rounded p-1.5 text-ink-secondary hover:bg-danger-soft hover:text-danger disabled:opacity-50"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop & tablet table (>= sm) */}
+            <div className="hidden sm:block w-full overflow-x-auto">
+              <table className="w-full min-w-[600px] text-left border-collapse">
+                <thead className="bg-canvas-bg border-b border-border-subtle">
+                  <tr>
+                    <th scope="col" className="px-6 py-3 text-xs font-medium text-ink-secondary">
+                      Date
+                    </th>
+                    <th scope="col" className="px-6 py-3 text-xs font-medium text-ink-secondary">
+                      Result
+                    </th>
+                    <th scope="col" className="px-6 py-3 text-xs font-medium text-ink-secondary">
+                      Confidence
+                    </th>
+                    <th scope="col" className="px-6 py-3 text-xs font-medium text-ink-secondary">
+                      Study Hrs
+                    </th>
+                    <th scope="col" className="px-6 py-3 text-xs font-medium text-ink-secondary">
+                      Attendance
+                    </th>
+                    <th scope="col" className="px-6 py-3 text-right text-xs font-medium text-ink-secondary">
+                      Actions
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-border-subtle">
+                  {filteredRecords.map((rec) => (
+                    <tr key={rec.id} className="hover:bg-canvas-bg transition-colors duration-150">
+                      <td className="px-6 py-3.5 text-xs text-ink-secondary">
+                        {formatTimestamp(rec.created_at)}
+                      </td>
+                      <td className="px-6 py-3.5">
+                        <CategoryBadge category={rec.prediction} size="sm" />
+                      </td>
+                      <td className="px-6 py-3.5 font-mono text-xs font-medium text-purple-accent tabular-nums">
+                        {rec.confidence_pct.toFixed(1)}%
+                      </td>
+                      <td className="px-6 py-3.5 text-sm text-ink-primary tabular-nums">
+                        {rec.inputs.study_hours} hrs
+                      </td>
+                      <td className="px-6 py-3.5 text-sm text-ink-primary tabular-nums">
+                        {rec.inputs.attendance_pct}%
+                      </td>
+                      <td className="px-6 py-3.5 text-right">
+                        <div className="inline-flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleInspectSession(rec)}
+                            className="text-xs font-medium text-royal-blue hover:underline"
+                          >
+                            View
+                          </button>
+                          <button
+                            type="button"
+                            disabled={mutating}
+                            onClick={() => handleDeleteRow(rec.id)}
+                            aria-label={`Delete prediction from ${formatTimestamp(rec.created_at)}`}
+                            className="rounded p-1 text-ink-secondary hover:bg-danger-soft hover:text-danger disabled:opacity-50"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </section>
 
