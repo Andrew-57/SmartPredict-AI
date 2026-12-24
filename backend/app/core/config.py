@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from functools import lru_cache
+import os
 from pathlib import Path
 from typing import Annotated
 
@@ -97,4 +98,21 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    settings = Settings()
+    # Auto-configure safe defaults when running on Vercel without manual env vars
+    if os.getenv("VERCEL"):
+        if not settings.api_prefix:
+            settings.api_prefix = "/api"
+        if settings.environment == "development":
+            settings.environment = "production"
+        if not settings.database_url:
+            settings.enable_history = False
+        for vercel_host in (
+            os.getenv("VERCEL_URL"),
+            os.getenv("VERCEL_PROJECT_PRODUCTION_URL"),
+        ):
+            if vercel_host:
+                origin = f"https://{vercel_host.strip().rstrip('/')}"
+                if origin not in settings.cors_origins:
+                    settings.cors_origins.append(origin)
+    return settings
